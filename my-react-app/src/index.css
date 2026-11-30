@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  --sif-primary: #2b245d;
+  --sif-primary-hover: #3d3578;
+  --sif-primary-deep: #1a153a;
+  --sif-lavender: #f8f7fc;
+  --sif-lavender-pill: #f4f2ff;
+  --sif-ink: #111827;
+  --sif-body: #1f2937;
+  --sif-muted: #64748b;
+  --sif-surface: #fbfbfd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--sif-ink);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* SIFworld design system typography & container primitives */
+.page-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .page-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    padding-inline: 2rem;
+  }
+}
+
+.section-gap {
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-gap {
+    padding-block: 4.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-gap {
+    padding-block: 6rem;
+  }
+}
+
+.heading {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-size: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .heading {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 4.5rem;
+  }
+}
+
+.subheading {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #111827;
+  font-size: 1.875rem;
+}
+
+@media (min-width: 640px) {
+  .subheading {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .subheading {
+    font-size: 3rem;
+  }
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+@media (min-width: 640px) {
+  .hero-desc {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-desc {
+    font-size: 1.25rem;
+  }
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sif-primary);
+}
+
+.section-body {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--sif-muted);
+}
+
+@media (min-width: 640px) {
+  .section-body {
+    font-size: 1.0625rem;
+  }
+}
+
+.card-title {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: #111827;
+}
+
+.card-body {
+  font-size: 0.9375rem;
+  line-height: 1.625;
+  font-weight: 400;
+  color: var(--sif-body);
+}
+
+/* SIFworld buttons & glass surfaces */
+.blur-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border-radius: 9999px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--sif-primary);
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 24px rgba(43, 36, 93, 0.2);
+}
+
+.blur-btn:hover {
+  background-color: var(--sif-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(43, 36, 93, 0.28);
+}
+
+@media (min-width: 640px) {
+  .blur-btn {
+    padding: 0.75rem 2rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.blur-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.65rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.blur-btn-dark:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 640px) {
+  .blur-btn-dark {
+    padding: 0.75rem 2rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.blur-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border-radius: 9999px;
+  border: 1px solid var(--sif-primary);
+  padding: 0.65rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sif-primary);
+  background-color: transparent;
+  transition: all 0.25s ease;
+}
+
+.blur-btn-outline:hover {
+  background-color: rgba(43, 36, 93, 0.06);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 640px) {
+  .blur-btn-outline {
+    padding: 0.75rem 2rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.card-apple {
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-apple:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -15px rgba(43, 36, 93, 0.1);
+  border-color: #cbd5e1;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: pageFadeIn 0.45s ease-out both;
+}
