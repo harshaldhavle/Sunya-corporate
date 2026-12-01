@@ -15,16 +15,15 @@ export const SITE_META = {
 };
 
 export const NAV_LINKS = [
-  { label: 'Workplace Reality', href: '#reality' },
+  { label: 'Overview', href: '#reality' },
   { label: 'The Reset', href: '#approach' },
-  { label: 'Practice Method', href: '#method' },
   { label: 'Start Free', href: '#start-free' },
-  { label: 'Monthly Session', href: '#experience' },
+  { label: 'Corporate Session', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const TRUST_HIGHLIGHTS = [
-  { value: 'Pause · Observe · Reset', label: 'Core Practice' },
+  { value: 'Pause · Observe · Reset', label: 'Daily Rhythm' },
   { value: 'Non-Religious', label: 'Simple & Inclusive' },
   { value: 'Free Video', label: 'Daily Office Reset' },
   { value: 'Monthly Offline', label: 'Guided Team Session' },
@@ -47,25 +46,25 @@ export const RESET_PILLARS = [
     step: '01 / PREPARE',
     title: 'Body preparation',
     description:
-      'A simple, inclusive, non-religious practice based on gentle body preparation.',
+      'A simple, inclusive, non-religious practice that releases physical stiffness from the workday.',
   },
   {
     step: '02 / OBSERVE',
     title: 'Natural breath observation',
     description:
-      'Bring calm, unforced attention to natural breath observation.',
+      'Gently shift attention away from screens and tasks toward natural breath awareness.',
   },
   {
     step: '03 / RESET',
     title: 'Return to zero',
     description:
-      'Reverse counting, stillness, and returning to zero.',
+      'Reverse counting, stillness, and returning to zero so the mind settles effortlessly.',
   },
 ];
 
 export const METHOD_STEPS = [
-  { title: 'Body preparation', icon: 'Activity', detail: 'Release physical stiffness built up at the desk' },
-  { title: 'Natural breath observation', icon: 'Wind', detail: 'Anchor attention gently in the present moment' },
+  { title: 'Body preparation', icon: 'Activity', detail: 'Release physical tension built up at the desk' },
+  { title: 'Natural breath observation', icon: 'Wind', detail: 'Anchor attention calmly in the present moment' },
   { title: 'Reverse counting', icon: 'RotateCcw', detail: 'Quiet mental noise through structured focus' },
   { title: 'Stillness', icon: 'Pause', detail: 'Rest in calm, effortless awareness' },
   { title: 'Returning to zero', icon: 'CircleDot', detail: 'Reset the mind before returning to work' },
@@ -87,4 +86,19 @@ export const MONTHLY_SESSION_INCLUDES = [
   { label: 'Sitting Meditation', icon: 'Armchair' },
   { label: 'Breath observation', icon: 'Wind' },
   { label: 'Reverse counting', icon: 'RotateCcw' },
+];
+
+export const SESSION_OUTCOMES = [
+  {
+    title: 'Zero setup required',
+    detail: 'Practiced comfortably in regular office attire inside a conference room or open floor.',
+  },
+  {
+    title: 'Immediate calm & focus',
+    detail: 'Participants move from reactive pace to steady awareness within a single guided session.',
+  },
+  {
+    title: 'Sustainable daily habit',
+    detail: 'Pairs naturally with the free Daily Sunya Routine Practice Video between monthly visits.',
+  },
 ];

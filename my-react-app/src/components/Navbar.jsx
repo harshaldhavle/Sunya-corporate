@@ -1,58 +1,81 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, SITE_META } from '../data/corporateData';
 
-export default function Navbar() {
+export default function Navbar({ currentPath = '/', onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState('#top');
+  const [activeHash, setActiveHash] = useState('');
 
   useEffect(() => {
+    if (currentPath !== '/') {
+      return;
+    }
     const onScroll = () => {
       const sections = NAV_LINKS.map((l) => l.href.slice(1));
-      let current = '#top';
+      let current = '';
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 140) current = `#${id}`;
+          if (rect.top <= 160) current = `#${id}`;
         }
       }
       setActiveHash(current);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [currentPath]);
+
+  const handleSectionLink = (e, href) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    if (currentPath !== '/') {
+      onNavigate('/', href);
+      return;
+    }
+    const id = href.slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-[100] border-b border-gray-200/60 bg-white/90 backdrop-blur-md shadow-xs transition-all font-sans">
-      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-3 group shrink-0" aria-label={SITE_META.foundationName}>
+    <header className="sticky top-0 left-0 right-0 z-[100] border-b border-gray-200/60 bg-white/85 backdrop-blur-xl transition-all font-sans">
+      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-5 sm:px-8">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileOpen(false);
+            onNavigate('/');
+          }}
+          className="flex items-center gap-3 group shrink-0"
+          aria-label={SITE_META.foundationName}
+        >
           <img
             src="/sif-logo.webp"
             alt="SIFworld Logo"
-            className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <div className="hidden sm:flex flex-col leading-tight">
-            <span className="text-[15px] font-semibold tracking-tight text-[#111827]">
-              Sunya Corporate
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.14em] text-[#2b245d]">
-              {SITE_META.domain}
-            </span>
-          </div>
+          <span className="hidden sm:inline-block h-5 w-px bg-gray-200" />
+          <span className="hidden sm:inline-block text-sm font-medium tracking-tight text-[#111827]">
+            Corporate Reset
+          </span>
         </a>
 
-        <nav className="hidden lg:flex items-center justify-center space-x-1 text-[14px] font-medium">
+        <nav className="hidden lg:flex items-center justify-center gap-1 text-[14px] font-medium">
           {NAV_LINKS.map((link) => {
-            const isActive = activeHash === link.href;
+            const isActive = currentPath === '/' && activeHash === link.href;
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative px-4 py-2 rounded-full transition-colors ${
+                onClick={(e) => handleSectionLink(e, link.href)}
+                className={`px-4 py-2 rounded-full transition-colors ${
                   isActive
                     ? 'bg-[#F4F2FF] text-[#2b245d]'
-                    : 'text-[#1f2937] hover:bg-[#F4F2FF] hover:text-[#2b245d]'
+                    : 'text-[#4b5563] hover:bg-[#F4F2FF] hover:text-[#2b245d]'
                 }`}
               >
                 {link.label}
@@ -61,13 +84,29 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <a
+            href="/google-auth"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileOpen(false);
+              onNavigate('/google-auth');
+            }}
+            className={`hidden sm:inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              currentPath === '/google-auth'
+                ? 'bg-[#F4F2FF] text-[#2b245d]'
+                : 'text-[#4b5563] hover:bg-[#F4F2FF] hover:text-[#2b245d]'
+            }`}
+          >
+            Sign In
+          </a>
+
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#2b245d] px-5 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#3d3578] hover:-translate-y-0.5"
+            onClick={(e) => handleSectionLink(e, '#contact')}
+            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#2b245d] px-5 py-2 text-sm font-medium text-white transition-all hover:bg-[#3d3578]"
           >
             Enquire Now
-            <ArrowUpRight className="h-4 w-4" />
           </a>
 
           <button
@@ -83,25 +122,35 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-200/70 bg-white/95 backdrop-blur-md px-4 py-4 space-y-1">
+        <div className="lg:hidden border-t border-gray-200/70 bg-white/95 backdrop-blur-xl px-5 py-4 space-y-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => handleSectionLink(e, link.href)}
               className="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#1f2937] hover:bg-[#F4F2FF] hover:text-[#2b245d] transition-colors"
             >
               {link.label}
             </a>
           ))}
+          <a
+            href="/google-auth"
+            onClick={(e) => {
+              e.preventDefault();
+              setMobileOpen(false);
+              onNavigate('/google-auth');
+            }}
+            className="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#2b245d] hover:bg-[#F4F2FF] transition-colors"
+          >
+            Google Sign-In &amp; Verification
+          </a>
           <div className="pt-2">
             <a
               href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="blur-btn w-full text-center"
+              onClick={(e) => handleSectionLink(e, '#contact')}
+              className="blur-btn w-full"
             >
               Enquire Now
-              <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>
