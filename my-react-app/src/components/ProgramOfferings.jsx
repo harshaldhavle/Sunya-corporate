@@ -33,9 +33,14 @@ const ICONS = {
   RotateCcw,
 };
 
-export default function ProgramOfferings() {
+export default function ProgramOfferings({ onNavigate }) {
+  const goToEnquire = (e) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate('/enquire');
+  };
   return (
-    <section id="start-free" className="section-gap scroll-mt-20 bg-[#FBFBFD]">
+    <section id="start-free" className="section-gap scroll-mt-24 bg-[#F8FAFC]">
       <div className="page-container">
         <div className="text-center max-w-2xl mx-auto">
           <span className="section-label">Two ways to begin</span>
@@ -45,29 +50,30 @@ export default function ProgramOfferings() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-14 items-stretch">
-          <article className="card-apple p-8 sm:p-10 flex flex-col justify-between bg-white border-[#2b245d]/15">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mt-10 items-stretch">
+          {/* Card 1: Pure White + Forest Green */}
+          <article className="card-apple p-7 sm:p-8 flex flex-col justify-between bg-white border-gray-200 hover:border-[#15803d]/40">
             <div>
-              <span className="inline-flex items-center rounded-full bg-[#F4F2FF] px-3.5 py-1 text-xs font-medium uppercase tracking-wider text-[#2b245d]">
+              <span className="inline-flex items-center rounded-full bg-[#F0FDF4] border border-emerald-200 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#15803d]">
                 Start free
               </span>
-              <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#111827] mt-5">
+              <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#111827] mt-4">
                 Daily Sunya Routine Practice Video
               </h3>
-              <p className="mt-2.5 text-sm sm:text-base text-[#64748b] leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-[#64748b] leading-relaxed">
                 A short animated guided practice video your team can play in the office or share internally.
               </p>
 
-              <div className="mt-8 pt-6 border-t border-gray-100">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#2b245d] mb-4">
+              <div className="mt-6 pt-5 border-t border-gray-100">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#15803d] mb-3.5">
                   Ideal for
                 </h4>
-                <ul className="space-y-3">
+                <ul className="space-y-2.5">
                   {DAILY_VIDEO_IDEAL_FOR.map((item) => {
                     const IconComponent = ICONS[item.icon] || Sparkles;
                     return (
                       <li key={item.label} className="flex items-center gap-3 text-sm text-[#374151]">
-                        <IconComponent className="h-4 w-4 shrink-0 text-[#2b245d]" />
+                        <IconComponent className="h-4 w-4 shrink-0 text-[#15803d]" />
                         <span>{item.label}</span>
                       </li>
                     );
@@ -76,42 +82,43 @@ export default function ProgramOfferings() {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-6 pt-5 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span className="text-sm font-medium text-[#111827]">
                 Simple. Guided. Free.
               </span>
-              <a href="#contact" className="blur-btn">
+              <a href="/enquire" onClick={goToEnquire} className="blur-btn-green">
                 Get started
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </article>
 
+          {/* Card 2: Matte Black + White + Green accents */}
           <article
             id="go-deeper"
-            className="card-apple p-8 sm:p-10 flex flex-col justify-between bg-[#F8F7FC] border-gray-200 scroll-mt-20"
+            className="rounded-[1.25rem] border border-[#1f2937] bg-[#111827] text-white p-7 sm:p-8 flex flex-col justify-between scroll-mt-20 transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div>
-              <span className="inline-flex items-center rounded-full bg-white border border-gray-200 px-3.5 py-1 text-xs font-medium uppercase tracking-wider text-[#2b245d]">
+              <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
                 Go deeper
               </span>
-              <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#111827] mt-5">
+              <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-white mt-4">
                 Monthly Sunya Corporate Reset
               </h3>
-              <p className="mt-2.5 text-sm sm:text-base text-[#64748b] leading-relaxed">
+              <p className="mt-2 text-sm sm:text-base text-white/70 leading-relaxed">
                 A guided monthly in-office wellness experience for stress relief, clarity, and workplace balance.
               </p>
 
-              <div className="mt-8 pt-6 border-t border-gray-200/80">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#2b245d] mb-4">
+              <div className="mt-6 pt-5 border-t border-white/10">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-3.5">
                   Includes
                 </h4>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {MONTHLY_SESSION_INCLUDES.map((item) => {
                     const IconComponent = ICONS[item.icon] || Activity;
                     return (
-                      <li key={item.label} className="flex items-center gap-2.5 text-sm text-[#374151]">
-                        <IconComponent className="h-4 w-4 shrink-0 text-[#2b245d]" />
+                      <li key={item.label} className="flex items-center gap-2.5 text-sm text-white/85">
+                        <IconComponent className="h-4 w-4 shrink-0 text-emerald-400" />
                         <span>{item.label}</span>
                       </li>
                     );
@@ -120,11 +127,15 @@ export default function ProgramOfferings() {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-sm font-medium text-[#111827]">
+            <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-sm font-medium text-white">
                 Calmness, focus &amp; discipline.
               </span>
-              <a href="#contact" className="blur-btn-outline">
+              <a
+                href="/enquire"
+                onClick={goToEnquire}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#111827] hover:bg-emerald-50 transition"
+              >
                 Enquire session
                 <ArrowUpRight className="h-4 w-4" />
               </a>

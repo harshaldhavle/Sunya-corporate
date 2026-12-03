@@ -1,14 +1,30 @@
-async function postJson(url, payload) {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+async function requestJson(url, options) {
+  const res = await fetch(url, options);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || `Request failed (${res.status})`);
   }
   return data;
+}
+
+function postJson(url, payload) {
+  return requestJson(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getEmailVerificationStatus(email) {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean) return { verified: false };
+  return requestJson(`/api/auth/verification-status?email=${encodeURIComponent(clean)}`, {
+    method: 'GET',
+  });
+}
+
+export function syncVerifiedGoogleAccount(email, idToken) {
+  return postJson('/api/auth/sync-verified', { email, idToken });
 }
 
 export function sendEmailOtp(email) {

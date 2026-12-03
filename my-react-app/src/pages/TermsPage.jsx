@@ -8,13 +8,13 @@ export default function TermsPage({ onNavigate }) {
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#2b245d] hover:underline cursor-pointer mb-8"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#15803d] hover:underline cursor-pointer mb-8"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Home
         </button>
 
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#2b245d]">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#15803d]">
           <FileText className="h-4 w-4" />
           <span>Service Guidelines</span>
         </div>

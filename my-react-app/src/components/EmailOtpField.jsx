@@ -1,12 +1,13 @@
 import { CheckCircle2, MailCheck, AlertCircle } from 'lucide-react';
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-[#111827] placeholder:text-gray-400 focus:border-[#2b245d] focus:ring-2 focus:ring-[#2b245d]/10 focus:outline-none transition';
+  'w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-[#111827] placeholder:text-gray-400 focus:border-[#15803d] focus:ring-2 focus:ring-[#15803d]/10 focus:outline-none transition';
 
 export default function EmailOtpField({
   id = 'email',
   label = 'Work Email',
   placeholder = 'you@company.com',
+  actionLabel = 'Send OTP',
   hideEmailInput = false,
   sessionVerified = false,
   otpState,
@@ -80,15 +81,15 @@ export default function EmailOtpField({
                 type="button"
                 onClick={() => requestOtp()}
                 disabled={sending || cooldown > 0}
-                className="shrink-0 rounded-xl border border-[#2b245d] bg-[#F4F2FF] px-3.5 py-2 text-xs font-medium text-[#2b245d] hover:bg-[#eae6ff] transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+                className="shrink-0 rounded-xl border border-[#15803d] bg-[#F0FDF4] px-3.5 py-2 text-xs font-medium text-[#15803d] hover:bg-emerald-100/80 transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
               >
                 {sending
-                  ? 'Sending...'
+                  ? 'Checking...'
                   : cooldown > 0
                     ? `Resend (${cooldown}s)`
                     : otpSent
                       ? 'Resend OTP'
-                      : 'Send OTP'}
+                      : actionLabel}
               </button>
             )}
           </div>
@@ -96,8 +97,8 @@ export default function EmailOtpField({
       )}
 
       {(hideEmailInput || otpSent) && !effectiveVerified && (
-        <div className="rounded-xl border border-[#2b245d]/15 bg-[#F8F7FC] p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#2b245d]">
+        <div className="rounded-xl border border-emerald-200 bg-[#F0FDF4] p-4 space-y-3">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#15803d]">
             <span className="flex items-center gap-2">
               <MailCheck className="h-4 w-4 shrink-0" />
               <span>
@@ -124,7 +125,7 @@ export default function EmailOtpField({
               type="button"
               onClick={confirmOtp}
               disabled={verifying || otp.length !== 6}
-              className="shrink-0 rounded-xl bg-[#2b245d] px-4 py-2 text-xs font-medium text-white hover:bg-[#3d3578] transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+              className="shrink-0 rounded-xl bg-[#111827] px-4 py-2 text-xs font-medium text-white hover:bg-[#15803d] transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
             >
               {verifying ? 'Checking...' : 'Verify'}
             </button>
@@ -136,7 +137,7 @@ export default function EmailOtpField({
                 type="button"
                 onClick={() => requestOtp()}
                 disabled={sending || cooldown > 0}
-                className="text-xs font-medium text-[#2b245d] hover:underline cursor-pointer disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
+                className="text-xs font-medium text-[#15803d] hover:underline cursor-pointer disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed"
               >
                 {sending
                   ? 'Sending code...'

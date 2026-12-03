@@ -5,8 +5,8 @@ import RealitySection from './components/RealitySection';
 import ResetApproach from './components/ResetApproach';
 import ProgramOfferings from './components/ProgramOfferings';
 import ExperienceSection from './components/ExperienceSection';
-import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import EnquirePage from './pages/EnquirePage';
 import GoogleAuthPage from './pages/GoogleAuthPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
@@ -18,6 +18,7 @@ function normalizePath(pathname) {
   if (clean === '/google-auth' || clean === '/auth' || clean === '/verification') {
     return '/google-auth';
   }
+  if (clean === '/enquire' || clean === '/contact') return '/enquire';
   return '/';
 }
 
@@ -63,23 +64,27 @@ export default function App() {
     if (currentPath === '/google-auth') {
       return <GoogleAuthPage onNavigate={navigate} />;
     }
+    if (currentPath === '/enquire') {
+      return <EnquirePage onNavigate={navigate} />;
+    }
 
     return (
       <>
         <Hero />
         <RealitySection />
         <ResetApproach />
-        <ProgramOfferings />
-        <ExperienceSection />
-        <ContactSection />
+        <ProgramOfferings onNavigate={navigate} />
+        <ExperienceSection onNavigate={navigate} />
       </>
     );
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-white text-[#111827] font-sans animate-page-in">
+    <div id="top" className="min-h-screen flex flex-col bg-white text-[#111827] font-sans">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
-      <main className="flex-1">{renderPage()}</main>
+      <main key={currentPath} className="flex-1 animate-page-in">
+        {renderPage()}
+      </main>
       <Footer onNavigate={navigate} />
     </div>
   );

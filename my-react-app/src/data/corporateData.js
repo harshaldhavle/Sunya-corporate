@@ -19,7 +19,7 @@ export const NAV_LINKS = [
   { label: 'The Reset', href: '#approach' },
   { label: 'Start Free', href: '#start-free' },
   { label: 'Corporate Session', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '/enquire' },
 ];
 
 export const TRUST_HIGHLIGHTS = [
@@ -30,15 +30,51 @@ export const TRUST_HIGHLIGHTS = [
 ];
 
 export const STRESS_FACTORS = [
-  { label: 'Deadlines.', icon: 'Clock' },
-  { label: 'Calls.', icon: 'PhoneCall' },
-  { label: 'Screens.', icon: 'Monitor' },
-  { label: 'Pressure.', icon: 'Gauge' },
-  { label: 'Unfinished tasks.', icon: 'ListTodo' },
-  { label: 'Mental fatigue.', icon: 'Sparkles' },
-  { label: 'Low patience.', icon: 'HeartHandshake' },
-  { label: 'Poor sleep.', icon: 'Moon' },
-  { label: 'Reduced focus.', icon: 'Target' },
+  {
+    label: 'Deadlines.',
+    icon: 'Clock',
+    resetShift: 'A 3-minute pause resets urgency into calm, prioritized execution.',
+  },
+  {
+    label: 'Calls.',
+    icon: 'PhoneCall',
+    resetShift: 'Brief breath observation before calls lowers reactivity and sharpens listening.',
+  },
+  {
+    label: 'Screens.',
+    icon: 'Monitor',
+    resetShift: 'Gentle body preparation releases eye, neck, and posture fatigue.',
+  },
+  {
+    label: 'Pressure.',
+    icon: 'Gauge',
+    resetShift: 'Reverse counting slows racing thoughts and restores emotional steadiness.',
+  },
+  {
+    label: 'Unfinished tasks.',
+    icon: 'ListTodo',
+    resetShift: 'Returning to zero separates the workday from your personal evening.',
+  },
+  {
+    label: 'Mental fatigue.',
+    icon: 'Sparkles',
+    resetShift: 'Conscious stillness refreshes attention without caffeine or burnout.',
+  },
+  {
+    label: 'Low patience.',
+    icon: 'HeartHandshake',
+    resetShift: 'A calmer nervous system responds thoughtfully instead of reacting sharply.',
+  },
+  {
+    label: 'Poor sleep.',
+    icon: 'Moon',
+    resetShift: 'Closing the workday with a quick reset helps the mind genuinely switch off.',
+  },
+  {
+    label: 'Reduced focus.',
+    icon: 'Target',
+    resetShift: 'Steady breath awareness clears mental clutter for deeper clarity.',
+  },
 ];
 
 export const RESET_PILLARS = [

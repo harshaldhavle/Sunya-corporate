@@ -8,7 +8,7 @@ export default function Footer({ onNavigate }) {
   };
 
   return (
-    <footer className="w-full border-t border-neutral-200/60 bg-white py-12 font-sans">
+    <footer className="w-full border-t border-neutral-200/60 bg-white py-9 font-sans">
       <div className="page-container grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2.5">
@@ -29,7 +29,7 @@ export default function Footer({ onNavigate }) {
           <ul className="mt-3 space-y-2 text-sm text-neutral-600">
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href="#reality"
                 onClick={(e) => goTo(e, '/', '#reality')}
               >
@@ -38,7 +38,7 @@ export default function Footer({ onNavigate }) {
             </li>
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href="#approach"
                 onClick={(e) => goTo(e, '/', '#approach')}
               >
@@ -47,7 +47,7 @@ export default function Footer({ onNavigate }) {
             </li>
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href="#start-free"
                 onClick={(e) => goTo(e, '/', '#start-free')}
               >
@@ -56,7 +56,7 @@ export default function Footer({ onNavigate }) {
             </li>
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href="#experience"
                 onClick={(e) => goTo(e, '/', '#experience')}
               >
@@ -71,7 +71,7 @@ export default function Footer({ onNavigate }) {
           <ul className="mt-3 space-y-2 text-sm text-neutral-600">
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href="/google-auth"
                 onClick={(e) => goTo(e, '/google-auth')}
               >
@@ -80,7 +80,7 @@ export default function Footer({ onNavigate }) {
             </li>
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href="/privacy-policy"
                 onClick={(e) => goTo(e, '/privacy-policy')}
               >
@@ -89,7 +89,7 @@ export default function Footer({ onNavigate }) {
             </li>
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href="/terms"
                 onClick={(e) => goTo(e, '/terms')}
               >
@@ -98,7 +98,7 @@ export default function Footer({ onNavigate }) {
             </li>
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href={SITE_META.mainSiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -114,20 +114,29 @@ export default function Footer({ onNavigate }) {
           <ul className="mt-3 space-y-2 text-sm text-neutral-600">
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors break-all"
+                className="hover:text-[#15803d] font-medium text-[#111827] transition-colors"
+                href="/enquire"
+                onClick={(e) => goTo(e, '/enquire')}
+              >
+                Enquire Now
+              </a>
+            </li>
+            <li>
+              <a
+                className="hover:text-[#15803d] transition-colors break-all"
                 href={`mailto:${SITE_META.email}`}
               >
                 {SITE_META.email}
               </a>
             </li>
             <li>
-              <a className="hover:text-[#2b245d] transition-colors" href={`tel:${SITE_META.phone}`}>
+              <a className="hover:text-[#15803d] transition-colors" href={`tel:${SITE_META.phone}`}>
                 {SITE_META.phone}
               </a>
             </li>
             <li>
               <a
-                className="hover:text-[#2b245d] transition-colors"
+                className="hover:text-[#15803d] transition-colors"
                 href={SITE_META.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -148,7 +157,7 @@ export default function Footer({ onNavigate }) {
           <a
             href="/privacy-policy"
             onClick={(e) => goTo(e, '/privacy-policy')}
-            className="hover:text-[#2b245d] underline underline-offset-2"
+            className="hover:text-[#15803d] underline underline-offset-2"
           >
             Privacy Policy
           </a>
@@ -156,7 +165,7 @@ export default function Footer({ onNavigate }) {
           <a
             href="/terms"
             onClick={(e) => goTo(e, '/terms')}
-            className="hover:text-[#2b245d] underline underline-offset-2"
+            className="hover:text-[#15803d] underline underline-offset-2"
           >
             Terms of Service
           </a>
@@ -166,7 +175,7 @@ export default function Footer({ onNavigate }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Sunya Meditation Studio on Instagram"
-          className="text-neutral-500 hover:text-[#2b245d] transition-colors"
+          className="text-neutral-500 hover:text-[#15803d] transition-colors"
         >
           <InstagramIcon className="h-5 w-5" />
         </a>

@@ -1,41 +1,160 @@
-import { ArrowRight } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { ArrowRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { TRUST_HIGHLIGHTS } from '../data/corporateData';
 
 export default function Hero() {
+  const videoRef = useRef(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const [isVideoReady, setIsVideoReady] = useState(false);
+  const [hasVideoError, setHasVideoError] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (event) => setPrefersReducedMotion(event.matches);
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
+  }, []);
+
+  const showVideo = !prefersReducedMotion && !hasVideoError;
+
+  const togglePlayback = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      try {
+        await video.play();
+        setIsPaused(false);
+      } catch {
+        setIsPaused(true);
+      }
+    } else {
+      video.pause();
+      setIsPaused(true);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
   return (
     <>
-      <section className="relative w-full min-h-[76vh] sm:min-h-[640px] flex items-center overflow-hidden bg-[#1a153a]">
-        <img
-          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85"
-          alt="Calm modern office environment"
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#2B245D]/65 via-[#1a153a]/60 to-[#14102e]/85" />
+      <section className="relative bg-white min-h-[100dvh] pt-20 pb-8 sm:pt-24 sm:pb-10 flex items-center">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[415px_1fr] xl:grid-cols-[440px_1fr] gap-6 lg:gap-8 xl:gap-10 items-center">
+          {/* Left: Crisp black editorial headline & CTAs */}
+          <div className="text-left">
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.75rem] font-normal tracking-tight leading-[1.06] text-[#0f1115]">
+              Find Stillness.
+              <span className="block mt-1 text-[#111827]">Work Clearly.</span>
+            </h1>
 
-        <div className="page-container relative z-10 py-24 sm:py-32 text-center flex flex-col items-center">
-          <h1 className="heading text-white max-w-4xl">
-            Pause. Observe. Reset.
-          </h1>
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#1f2937] max-w-md">
+              Sunya Corporate Reset is a simple, non-religious workplace wellness practice for stress relief, focus, and everyday balance.
+            </p>
 
-          <p className="hero-desc text-white/90 max-w-2xl mx-auto mt-6">
-            Sunya Corporate Reset — a simple workplace wellness experience for stress relief, clarity, and balance.
-          </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#start-free"
+                className="inline-flex items-center justify-center rounded-full bg-[#0f1115] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#15803d] hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                Start Free Daily Reset
+              </a>
+              <a
+                href="#go-deeper"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#111827]/25 bg-white px-5 py-3.5 text-sm font-medium text-[#111827] transition hover:border-[#15803d] hover:bg-[#F0FDF4] hover:text-[#15803d] hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                Explore Corporate Reset
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
 
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-            <a href="#start-free" className="blur-btn w-full sm:w-auto">
-              Start Free Daily Reset
-            </a>
-            <a href="#go-deeper" className="blur-btn-dark w-full sm:w-auto">
-              Explore Corporate Reset
-              <ArrowRight className="h-4 w-4" />
-            </a>
+          {/* Right: Uncropped width, zero-line widescreen frame starting right near the red anchor */}
+          <div className="relative w-full">
+            <div className="relative aspect-[2.44/1] w-full overflow-hidden rounded-none bg-white">
+              {showVideo && (
+                <video
+                  ref={videoRef}
+                  src="/hero-video.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  onCanPlay={() => setIsVideoReady(true)}
+                  onPlaying={() => {
+                    setIsVideoReady(true);
+                    setIsPaused(false);
+                  }}
+                  onPause={() => setIsPaused(true)}
+                  onError={() => setHasVideoError(true)}
+                  className={`block h-full w-full object-cover transition-opacity duration-700 ease-out ${
+                    isVideoReady ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              )}
+
+              {/* Subtle 6px pure-white top/bottom edge guards eliminate any 1px DPI hairline strip */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1.5 bg-white"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1.5 bg-white"
+              />
+
+              {showVideo && isVideoReady && (
+                <div className="absolute bottom-3 right-3 z-20 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-[#111827] backdrop-blur-md transition hover:border-[#111827]/30 hover:bg-white hover:scale-105 cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <VolumeX className="h-3.5 w-3.5" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5" />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={togglePlayback}
+                    aria-label={isPaused ? 'Play video' : 'Pause video'}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white/95 px-3.5 py-1.5 text-xs font-medium text-[#111827] backdrop-blur-md transition hover:border-[#111827]/30 hover:bg-white hover:scale-105 cursor-pointer"
+                  >
+                    {isPaused ? (
+                      <>
+                        <Play className="h-3 w-3" />
+                        <span>Play</span>
+                      </>
+                    ) : (
+                      <>
+                        <Pause className="h-3 w-3" />
+                        <span>Pause</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-white border-b border-gray-100 py-10 sm:py-12">
+      <section className="bg-white border-t border-gray-100 py-6 sm:py-7">
         <div className="page-container grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {TRUST_HIGHLIGHTS.map((item) => (
             <div key={item.label}>

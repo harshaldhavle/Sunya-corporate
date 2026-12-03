@@ -9,8 +9,15 @@ import {
   normalizeEmail,
   issueOtp,
   verifyOtp,
+  createVerificationToken,
   validateVerificationToken,
 } from './otpStore.js';
+import {
+  isEmailVerified,
+  markEmailVerified,
+  hasWelcomeEmailBeenSent,
+  markWelcomeEmailSent,
+} from './verifiedStore.js';
 import {
   buildWelcomeEmail,
   buildOtpEmail,
@@ -24,7 +31,6 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const sentWelcomeEmails = new Set();
 
 function decodeJwtPayload(token) {
   const parts = String(token || '').split('.');
@@ -83,10 +89,63 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+app.get('/api/auth/verification-status', (req, res) => {
+  const email = normalizeEmail(req.query?.email);
+  if (!EMAIL_REGEX.test(email)) {
+    return res.status(400).json({ error: 'Please enter a valid email address.' });
+  }
+
+  if (isEmailVerified(email)) {
+    return res.json({
+      ok: true,
+      email,
+      verified: true,
+      verificationToken: createVerificationToken(email),
+    });
+  }
+
+  return res.json({
+    ok: true,
+    email,
+    verified: false,
+  });
+});
+
+app.post('/api/auth/sync-verified', async (req, res) => {
+  const email = normalizeEmail(req.body?.email);
+  const idToken = String(req.body?.idToken || '');
+  if (!EMAIL_REGEX.test(email) || !idToken) {
+    return res.status(400).json({ error: 'Email and ID token are required.' });
+  }
+
+  const isGoogleVerified = await verifyFirebaseIdToken(idToken, email);
+  if (!isGoogleVerified) {
+    return res.status(403).json({ error: 'Authentication verification failed.' });
+  }
+
+  markEmailVerified(email, { method: 'google', welcomeEmailSent: true });
+  return res.json({
+    ok: true,
+    verified: true,
+    email,
+    verificationToken: createVerificationToken(email),
+  });
+});
+
 app.post('/api/auth/send-otp', async (req, res) => {
   const email = normalizeEmail(req.body?.email);
   if (!EMAIL_REGEX.test(email)) {
     return res.status(400).json({ error: 'Please enter a valid email address.' });
+  }
+
+  if (isEmailVerified(email)) {
+    return res.json({
+      ok: true,
+      alreadyVerified: true,
+      email,
+      verificationToken: createVerificationToken(email),
+      message: `${email} is already verified. No new verification code is needed.`,
+    });
   }
 
   if (!getSesStatus().configured) {
@@ -142,6 +201,8 @@ app.post('/api/auth/verify-otp', (req, res) => {
     return res.status(400).json({ error: result.error });
   }
 
+  markEmailVerified(email, { method: 'otp' });
+
   return res.json({
     ok: true,
     verified: true,
@@ -162,12 +223,15 @@ app.post('/api/auth/welcome-email', async (req, res) => {
 
   const isOtpVerified = validateVerificationToken(email, verificationToken);
   const isGoogleVerified = idToken ? await verifyFirebaseIdToken(idToken, email) : false;
+  const previouslyVerified = isEmailVerified(email);
 
-  if (!isOtpVerified && !isGoogleVerified) {
+  if (!isOtpVerified && !isGoogleVerified && !previouslyVerified) {
     return res.status(403).json({ error: 'Authentication verification failed.' });
   }
 
-  if (sentWelcomeEmails.has(email)) {
+  markEmailVerified(email, { method: isGoogleVerified ? 'google' : 'otp' });
+
+  if (hasWelcomeEmailBeenSent(email)) {
     return res.json({ ok: true, alreadySent: true });
   }
 
@@ -178,7 +242,7 @@ app.post('/api/auth/welcome-email', async (req, res) => {
   try {
     const mail = buildWelcomeEmail({ name, email });
     await sendSesEmail({ to: email, ...mail });
-    sentWelcomeEmails.add(email);
+    markWelcomeEmailSent(email);
     return res.json({ ok: true, sent: true });
   } catch (err) {
     console.error('AWS SES welcome-email error:', err);
@@ -204,12 +268,15 @@ app.post('/api/enquiry/submit', async (req, res) => {
 
   const isOtpVerified = validateVerificationToken(email, verificationToken);
   const isGoogleVerified = idToken ? await verifyFirebaseIdToken(idToken, email) : false;
+  const previouslyVerified = isEmailVerified(email);
 
-  if (!isOtpVerified && !isGoogleVerified) {
+  if (!isOtpVerified && !isGoogleVerified && !previouslyVerified) {
     return res.status(403).json({
       error: 'Please verify your work email with the 6-digit OTP code before submitting.',
     });
   }
+
+  markEmailVerified(email, { method: isGoogleVerified ? 'google' : 'otp' });
 
   if (!getSesStatus().configured) {
     return res.status(503).json({

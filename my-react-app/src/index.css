@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --sif-primary: #2b245d;
-  --sif-primary-hover: #3d3578;
-  --sif-primary-deep: #1a153a;
-  --sif-lavender: #f8f7fc;
-  --sif-lavender-pill: #f4f2ff;
+  --sif-primary: #15803d;
+  --sif-primary-hover: #166534;
+  --sif-black: #0f1115;
+  --sif-red: #dc2626;
+  --sif-red-soft: #fef2f2;
+  --sif-green-soft: #f0fdf4;
   --sif-ink: #111827;
   --sif-body: #374151;
   --sif-muted: #64748b;
@@ -13,6 +14,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -44,12 +46,12 @@ body {
 }
 
 .section-gap {
-  padding-block: 4.5rem;
+  padding-block: 3rem;
 }
 
 @media (min-width: 768px) {
   .section-gap {
-    padding-block: 6.5rem;
+    padding-block: 4.25rem;
   }
 }
 
@@ -114,6 +116,16 @@ body {
   color: var(--sif-primary);
 }
 
+.section-label-red {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sif-red);
+}
+
 .section-body {
   margin-top: 1rem;
   font-size: 1.0625rem;
@@ -147,15 +159,33 @@ body {
   font-size: 0.9375rem;
   font-weight: 500;
   color: #ffffff;
-  background-color: var(--sif-primary);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 8px 20px rgba(43, 36, 93, 0.18);
+  background-color: var(--sif-black);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .blur-btn:hover {
+  background-color: var(--sif-primary);
+  transform: translateY(-1px);
+}
+
+.blur-btn-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border-radius: 9999px;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--sif-primary);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.blur-btn-green:hover {
   background-color: var(--sif-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(43, 36, 93, 0.24);
 }
 
 .blur-btn-dark {
@@ -189,17 +219,18 @@ body {
   gap: 0.5rem;
   cursor: pointer;
   border-radius: 9999px;
-  border: 1px solid var(--sif-primary);
+  border: 1px solid #111827;
   padding: 0.75rem 1.75rem;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--sif-primary);
+  color: #111827;
   background-color: transparent;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .blur-btn-outline:hover {
-  background-color: rgba(43, 36, 93, 0.06);
+  background-color: #111827;
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
@@ -207,26 +238,23 @@ body {
   border-radius: 1.25rem;
   border: 1px solid #e5e7eb;
   background-color: #ffffff;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .card-apple:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 36px -16px rgba(43, 36, 93, 0.12);
-  border-color: #d1d5db;
+  border-color: #cbd5e1;
 }
 
 @keyframes pageFadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .animate-page-in {
-  animation: pageFadeIn 0.4s ease-out both;
+  animation: pageFadeIn 0.35s ease-out both;
 }
