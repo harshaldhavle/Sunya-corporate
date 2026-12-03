@@ -104,7 +104,7 @@ export default function ContactSection({ standalone = false }) {
             displayName: currentUser.displayName || '',
             photoURL: currentUser.photoURL || '',
             welcomeEmailSent: true,
-          }).catch(() => {});
+          }).catch(() => { });
         }
         const saved = saveStoredVerifiedEmail({
           email: currentUser.email,
@@ -301,7 +301,7 @@ export default function ContactSection({ standalone = false }) {
       id="contact"
       className={`${standalone ? 'py-4 sm:py-6' : 'section-gap scroll-mt-20'} bg-[#F8FAFC]`}
     >
-      <div className="page-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div className="page-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-5">
           <span className="section-label">Start with a free daily reset</span>
           <h2 className="subheading">
@@ -345,10 +345,10 @@ export default function ContactSection({ standalone = false }) {
             href={SITE_META.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 hover:border-[#15803d]/35 transition-all group"
+            className="mt-6 sm:mt-8 flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-gray-200 bg-white p-3.5 sm:p-4 hover:border-[#15803d]/35 transition-all group"
           >
-            <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F0FDF4] text-[#15803d] group-hover:bg-[#111827] group-hover:text-white transition-colors">
-              <InstagramIcon className="h-6 w-6" />
+            <span className="inline-flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl bg-[#F0FDF4] text-[#15803d] group-hover:bg-[#111827] group-hover:text-white transition-colors">
+              <InstagramIcon className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="text-sm font-medium text-[#111827] flex items-center gap-1.5">
@@ -362,7 +362,7 @@ export default function ContactSection({ standalone = false }) {
           </a>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+        <div className="lg:col-span-7 rounded-2xl border border-gray-200 bg-white p-5 sm:p-8">
           <span className="section-label mb-2">Workplace enquiry</span>
           <h3 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#111827]">
             {awaitingOtpStep ? 'Verify your email' : 'Request the Reset for your team'}
@@ -404,8 +404,8 @@ export default function ContactSection({ standalone = false }) {
 
           {awaitingOtpStep ? (
             <form onSubmit={handleVerifyAndSubmit} className="mt-6 space-y-5">
-              <div className="rounded-2xl border border-emerald-200 bg-[#F0FDF4] p-5 space-y-4">
-                <div className="flex items-center justify-between gap-3">
+              <div className="rounded-2xl border border-emerald-200 bg-[#F0FDF4] p-4 sm:p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-medium text-[#15803d]">
                     <ShieldCheck className="h-4 w-4 shrink-0" />
                     <span>First-time email verification</span>

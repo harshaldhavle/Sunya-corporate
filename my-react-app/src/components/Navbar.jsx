@@ -87,11 +87,10 @@ export default function Navbar({ currentPath = '/', onNavigate }) {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleSectionLink(e, link.href)}
-                className={`px-4 py-2 rounded-full transition-colors ${
-                  isActive
+                className={`px-4 py-2 rounded-full transition-colors ${isActive
                     ? 'bg-[#F0FDF4] text-[#15803d]'
                     : 'text-[#1f2937] hover:bg-[#F0FDF4] hover:text-[#15803d]'
-                }`}
+                  }`}
               >
                 {link.label}
               </a>
@@ -107,11 +106,10 @@ export default function Navbar({ currentPath = '/', onNavigate }) {
               setMobileOpen(false);
               onNavigate('/google-auth');
             }}
-            className={`hidden sm:inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-              currentPath === '/google-auth'
+            className={`hidden sm:inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors ${currentPath === '/google-auth'
                 ? 'bg-[#F0FDF4] text-[#15803d]'
                 : 'text-[#1f2937] hover:bg-[#F0FDF4] hover:text-[#15803d]'
-            }`}
+              }`}
           >
             Sign In
           </a>
@@ -123,11 +121,10 @@ export default function Navbar({ currentPath = '/', onNavigate }) {
               setMobileOpen(false);
               onNavigate('/enquire');
             }}
-            className={`hidden sm:inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition-all ${
-              currentPath === '/enquire'
+            className={`hidden sm:inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition-all ${currentPath === '/enquire'
                 ? 'bg-[#15803d] text-white'
                 : 'bg-[#111827] text-white hover:bg-[#15803d]'
-            }`}
+              }`}
           >
             Enquire Now
           </a>
@@ -145,17 +142,25 @@ export default function Navbar({ currentPath = '/', onNavigate }) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-gray-200/70 bg-white/95 backdrop-blur-xl px-5 py-4 space-y-1">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleSectionLink(e, link.href)}
-              className="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#1f2937] hover:bg-[#F0FDF4] hover:text-[#15803d] transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="lg:hidden border-t border-gray-200/70 bg-white/95 backdrop-blur-xl px-5 pt-6 pb-5 space-y-1">
+          {NAV_LINKS.map((link) => {
+            const isActive = link.href.startsWith('/')
+              ? currentPath === link.href
+              : isHome && activeHash === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleSectionLink(e, link.href)}
+                className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${isActive
+                    ? 'bg-[#F0FDF4] text-[#15803d]'
+                    : 'text-[#1f2937] hover:bg-[#F0FDF4] hover:text-[#15803d]'
+                  }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <a
             href="/google-auth"
             onClick={(e) => {

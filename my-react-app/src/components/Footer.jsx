@@ -9,8 +9,8 @@ export default function Footer({ onNavigate }) {
 
   return (
     <footer className="w-full border-t border-neutral-200/60 bg-white py-9 font-sans">
-      <div className="page-container grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-        <div className="col-span-2 md:col-span-1">
+      <div className="page-container grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+        <div className="col-span-1 sm:col-span-2 md:col-span-1">
           <div className="flex items-center gap-2.5">
             <img
               src="/sif-logo.webp"

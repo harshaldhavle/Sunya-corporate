@@ -255,18 +255,18 @@ export default function GoogleAuthPage({ onNavigate }) {
   const isMemberVerified = user ? corporateVerified : Boolean(emailSession);
 
   return (
-    <section className="bg-[#F8FAFC] animate-page-in min-h-[80vh] py-14 sm:py-20 flex flex-col justify-center">
-      <div className="mx-auto w-full max-w-[440px] px-5">
+    <section className="bg-[#F8FAFC] animate-page-in min-h-[calc(100vh-4rem)] pt-12 pb-12 sm:py-20 flex flex-col justify-center">
+      <div className="mx-auto w-full max-w-[440px] px-4 sm:px-5">
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748b] hover:text-[#111827] cursor-pointer mb-6 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748b] hover:text-[#111827] cursor-pointer mb-5 sm:mb-6 transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to {SITE_META.programTitle}
         </button>
 
-        <div className="rounded-3xl border border-gray-200 bg-white p-8 sm:p-10">
+        <div className="rounded-3xl border border-gray-200 bg-white p-6 sm:p-10">
           <div className="text-center mb-7">
             <img
               src="/sif-logo.webp"

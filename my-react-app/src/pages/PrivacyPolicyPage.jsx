@@ -3,7 +3,7 @@ import { SITE_META } from '../data/corporateData';
 
 export default function PrivacyPolicyPage({ onNavigate }) {
   return (
-    <section className="section-gap bg-white animate-page-in">
+    <section className="pt-12 pb-12 sm:py-16 bg-white animate-page-in">
       <div className="mx-auto max-w-[900px] px-5 sm:px-8">
         <button
           type="button"

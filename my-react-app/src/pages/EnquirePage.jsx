@@ -4,7 +4,7 @@ import { SITE_META } from '../data/corporateData';
 
 export default function EnquirePage({ onNavigate }) {
   return (
-    <div className="bg-[#F8FAFC] animate-page-in min-h-[calc(100vh-4rem)] pt-8 pb-12 sm:pt-10 sm:pb-16">
+    <div className="bg-[#F8FAFC] animate-page-in min-h-[calc(100vh-4rem)] pt-12 pb-12 sm:pt-14 sm:pb-16">
       <div className="page-container mb-2">
         <button
           type="button"

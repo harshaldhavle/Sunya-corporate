@@ -64,7 +64,7 @@ export default function EmailOtpField({
             )}
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               id={id}
               name="email"
@@ -81,7 +81,7 @@ export default function EmailOtpField({
                 type="button"
                 onClick={() => requestOtp()}
                 disabled={sending || cooldown > 0}
-                className="shrink-0 rounded-xl border border-[#15803d] bg-[#F0FDF4] px-3.5 py-2 text-xs font-medium text-[#15803d] hover:bg-emerald-100/80 transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto shrink-0 rounded-xl border border-[#15803d] bg-[#F0FDF4] px-3.5 py-2.5 text-xs font-medium text-[#15803d] hover:bg-emerald-100/80 transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
               >
                 {sending
                   ? 'Checking...'
@@ -109,7 +109,7 @@ export default function EmailOtpField({
             </span>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               inputMode="numeric"
@@ -125,7 +125,7 @@ export default function EmailOtpField({
               type="button"
               onClick={confirmOtp}
               disabled={verifying || otp.length !== 6}
-              className="shrink-0 rounded-xl bg-[#111827] px-4 py-2 text-xs font-medium text-white hover:bg-[#15803d] transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto shrink-0 rounded-xl bg-[#111827] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#15803d] transition cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
             >
               {verifying ? 'Checking...' : 'Verify'}
             </button>
